@@ -1,0 +1,1 @@
+PASS #1204 upper bounds k=235..400: all tuples admissible; 166 of 166 strictly beat greedy; S(400) <= 543600 (greedy 549236), B(400)/(400 log 400) <= 0.5671
