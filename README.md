@@ -17,14 +17,15 @@ $(\tfrac12+o(1))k\log k \le A(k) \le (1+o(1))k\log k$; the asymptotics are open.
 For **every $k$ with $235 \le k \le 400$**, `bounds.json` contains an
 explicit admissible $k$-tuple starting at 0, hence an upper bound
 $S(k) \le \text{(tuple sum)}$. **All 166 tuples strictly beat the greedy
-tuple** (mean improvement 1,850; maximum 7,030). Sample:
+tuple** (mean improvement 4,351; maximum 7,030, after the deletion pass
+of 2026-12-25 described below). Sample:
 
 | k | S(k) ≤ | greedy sum | diameter | B(k)/(k log k) ≤ |
 |---:|---:|---:|---:|---:|
 | 235 | 170,292 | 172,876 | 1,590 | 0.5648 |
-| 250 | 196,132 | 198,116 | 1,722 | 0.5683 |
-| 300 | 294,388 | 294,746 | 2,100 | 0.5735 |
-| 350 | 410,234 | 411,100 | 2,550 | 0.5717 |
+| 250 | 195,384 | 198,116 | 1,716 | 0.5662 |
+| 300 | 291,138 | 294,746 | 2,072 | 0.5671 |
+| 350 | 404,656 | 411,100 | 2,468 | 0.5639 |
 | 400 | 543,600 | 549,236 | 2,918 | 0.5671 |
 
 Exactness/minimality is **not** claimed for any of these bounds.
@@ -55,6 +56,15 @@ greedy tuple's missed residues, then coordinate-descent polish
 second, longer pass (`pass2.log`) improved every $k$ whose first-pass
 improvement over greedy was under 300. Positive control: the annealer
 recovers the known exact optimum $S(93)=22{,}474$.
+
+Deletion pass (2026-12-25, reviewer suggestion; `deletion_pass.py`): a
+subset of an admissible tuple is admissible, so for each $k$ the
+$k$ smallest elements of any annealed $K$-tuple with $K\ge k$ give a
+candidate bound. Taking the minimum over all $K$ lowered **156 of the
+166 bounds** (total lowering 415,222; mean 2,501 per bound). Each row
+of `bounds.json` records `deletion_source_k`, the $K$ its tuple came
+from. `verify.py` was rerun after the pass and passes (all 166 tuples
+admissible, all strictly beating greedy).
 
 ## Verification
 
